@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+  <session-factory>
+
+    <!-- 1) JDBC Driver -->
+    <property name="hibernate.connection.driver_class">
+      com.mysql.cj.jdbc.Driver
+    </property>
+
+    <!-- 2) Database URL -->
+    <property name="hibernate.connection.url">
+      jdbc:mysql://localhost:3306/mining?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC
+    </property>
+
+    <!-- 3) DB Username / Password -->
+    <property name="hibernate.connection.username">root</property>
+    <property name="hibernate.connection.password">Harika@2836</property>
+
+    <!-- 4) Hibernate Dialect -->
+    <property name="hibernate.dialect">
+      org.hibernate.dialect.MySQL8Dialect
+    </property>
+
+    <!-- 5) Show SQL -->
+    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.format_sql">true</property>
+
+    <!-- 6) Auto DDL -->
+<property name="hibernate.hbm2ddl.auto">validate</property>
+
+
+    <!-- 7) Entity Class Mappings -->
+    <mapping class="com.example.entity.MineSite"/>
+    <mapping class="com.example.entity.Equipment"/>
+    <mapping class="com.example.entity.Worker"/>
+    <mapping class="com.example.entity.ShiftLog"/>
+    <mapping class="com.example.entity.ProductionLog"/>
+    <mapping class="com.example.entity.EquipmentUsage"/>
+    <mapping class="com.example.entity.SafetyIncident"/>
+
+  </session-factory>
+</hibernate-configuration>
